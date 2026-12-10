@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niblings: a small friend that lives on your desk</title>
+<meta name="description" content="Niblings are tiny creatures on a round, glowing screen. They get hungry, sleepy and playful on real time, grow up over days, and answer when you talk to them.">
+<meta name="theme-color" content="#14142a">
+<link rel="icon" href="img/baby.png">
+<style>
+@font-face { font-family: "Lexend Deca"; src: url("fonts/LexendDeca.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+:root { --ink: #14142a; --night: #14142a; --night-2: #22223e; --soft: #c9c6e0; --tag: #f26a1b; --tag-text: #b8480a;
+  --base: #ece4d6; --second: #d9c3a6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--base); color: var(--ink); font: 17px/1.55 "Lexend Deca", system-ui, sans-serif; overflow-x: clip; }
+a { color: var(--ink); text-decoration-color: var(--tag); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+a:hover { color: var(--tag-text); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--tag); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.05; }
+h1 { font-size: clamp(42px, 6vw, 72px); font-weight: 800; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4vw, 44px); font-weight: 800; margin-bottom: 8px; }
+h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+p { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.btn-tag { background: var(--tag-text); color: #fff; }
+.btn-tag:hover { background: #9a3c08; color: #fff; }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { color: #fff; background: #2b2b4a; }
+.btn-soft { background: var(--second); color: var(--ink); }
+header .wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 24px; text-decoration: none; }
+.brand span { width: 36px; height: 36px; border-radius: 50%; background: var(--night); display: grid; place-items: center; }
+.brand img { width: 20px; image-rendering: pixelated; }
+nav { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; font-weight: 600; }
+.hero .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 72px; }
+.hero .words { flex: 1 1 440px; min-width: 0; }
+.tag { display: inline-block; background: var(--tag-text); color: #fff; font-weight: 700; font-size: 14px; padding: 3px 12px; border-radius: 6px; margin-bottom: 16px; }
+.lede { font-size: 20px; margin: 22px 0 30px; max-width: 34em; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.disc { flex: 1 1 360px; min-width: 0; display: flex; justify-content: center; }
+.disc div { width: min(100%, 440px); aspect-ratio: 1; border-radius: 50%; background: var(--second); padding: 26px; box-shadow: 0 18px 0 rgba(20,20,42,.12); }
+.disc img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.night { background: var(--night); color: #f3f1fb; padding: 72px 0; }
+.night .intro { color: var(--soft); max-width: 40em; margin-bottom: 36px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { background: var(--night-2); border-radius: 22px; padding: 26px; }
+.card p { color: var(--soft); }
+.chip { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 16px; }
+.grows { padding: 72px 0; }
+.grows .intro { max-width: 40em; margin-bottom: 32px; }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.stage { background: var(--night); border-radius: 22px; padding: 22px; text-align: center; color: #f3f1fb; }
+.stage img { height: 150px; width: 100%; object-fit: contain; image-rendering: pixelated; }
+.stage p { font-weight: 700; font-size: 20px; margin-top: 10px; }
+.yours { background: var(--second); padding: 72px 0; }
+.yours .wrap { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+.yours .words { flex: 1 1 340px; min-width: 0; }
+.yours .words p { margin-bottom: 24px; max-width: 30em; }
+.ways { flex: 1 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.way { aspect-ratio: 3 / 4; border-radius: 16px; position: relative; overflow: hidden; box-shadow: 0 4px 0 rgba(20,20,42,.15); background: var(--a); }
+.way::before { content: ""; position: absolute; right: 0; top: 18%; bottom: 0; width: 46%; background: var(--b); border-radius: 12px 0 0 0; }
+.way::after { content: ""; position: absolute; left: 12%; bottom: 10%; width: 22%; height: 8%; background: var(--tag); border-radius: 3px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 36px; padding-bottom: 36px; font-size: 15px; }
+footer b { font-size: 20px; }
+@media (max-width: 600px) { .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); } nav { gap: 14px; } }
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="#"><span><img src="img/baby.png" alt=""></span>Niblings</a>
+<nav aria-label="Sections">
+<a href="#lives">How it lives</a>
+<a href="#grows">Growing up</a>
+<a href="#yours">Colourways</a>
+<a class="btn btn-tag" data-studio href="https://studio.niblings.ai/">Open Studio</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="words">
+<p class="tag">A Nibling lives here</p>
+<h1>A small friend that lives on your desk.</h1>
+<p class="lede">Niblings are tiny creatures on a round, glowing screen. They get hungry, sleepy and playful on real time, grow up over days, and answer when you talk to them.</p>
+<div class="row">
+<a class="btn btn-ink" data-studio href="https://studio.niblings.ai/">Open Niblings Studio</a>
+<a class="btn btn-soft" href="#lives">Meet Nib</a>
+</div>
+</div>
+<div class="disc"><div><img src="img/puck.png" width="466" height="466" alt="Nib, an ink-drop Nibling, on its book on the round puck screen, with signs for food, play, a wash and sleep around it"></div></div>
+</div>
+</section>
+
+<section class="night" id="lives">
+<div class="wrap">
+<h2>How a Nibling lives</h2>
+<p class="intro">Meet Nib, the ink drop, the first Nibling. Everything it is lives on the puck itself.</p>
+<div class="cards">
+<div class="card"><div class="chip" style="background:#ffb04a"></div><h3>On real time</h3><p>Its needs follow the clock, even while you're away: food, play, a wash and sleep, shown as four glowing gauges round the rim.</p></div>
+<div class="card"><div class="chip" style="background:#38e0ff"></div><h3>It talks back</h3><p>Tap its speech sign and say something. Nib answers in its bubble with a soft chirp, through PFC, the agent on the puck.</p></div>
+<div class="card"><div class="chip" style="background:#b08cff"></div><h3>Calm by design</h3><p>It never speaks unasked and never nags. No account and no feed: its life is kept on the puck, not on a server.</p></div>
+</div>
+</div>
+</section>
+
+<section class="grows" id="grows">
+<div class="wrap">
+<h2>From egg to grown-up</h2>
+<p class="intro">Look after it and it grows over days, changing shape as it goes.</p>
+<div class="stages">
+<div class="stage"><img src="img/egg.png" alt="An egg with blue spots"><p>Egg</p></div>
+<div class="stage"><img src="img/baby.png" alt="Baby Nib, a small blue drop"><p>Baby</p></div>
+<div class="stage"><img src="img/young.png" alt="Young Nib, bigger, with little arms"><p>Young</p></div>
+<div class="stage"><img src="img/grown.png" alt="Grown-up Nib, purple with golden ears"><p>Grown-up</p></div>
+</div>
+</div>
+</section>
+
+<section class="yours" id="yours">
+<div class="wrap">
+<div class="words">
+<h2>Make it yours</h2>
+<p>Name your Nibling, give it a personality and pick its colourway, from your phone or computer, in Niblings Studio.</p>
+<a class="btn btn-tag" data-studio href="https://studio.niblings.ai/">Pick a colourway</a>
+</div>
+<div class="ways" aria-hidden="true">
+<i class="way" style="--a:#ece4d6;--b:#8a5a3c"></i><i class="way" style="--a:#1b1b1f;--b:#f1f1f1"></i><i class="way" style="--a:#7f93ad;--b:#e9eaec"></i><i class="way" style="--a:#f3c6d0;--b:#c9a6e3"></i><i class="way" style="--a:#e3283f;--b:#f6d3d6"></i>
+<i class="way" style="--a:#6a1fc4;--b:#f3c9d4"></i><i class="way" style="--a:#8fb339;--b:#f1e8b0"></i><i class="way" style="--a:#79d3b5;--b:#eef0ee"></i><i class="way" style="--a:#efe6a6;--b:#f3eedd"></i><i class="way" style="--a:#8a5a3c;--b:#efe6a6"></i>
+<i class="way" style="--a:#45d0dc;--b:#1569c7"></i><i class="way" style="--a:#f0656a;--b:#f6d3d3"></i><i class="way" style="--a:#1a6fd1;--b:#46d6d6"></i><i class="way" style="--a:#4fb6e3;--b:#e8dcc7"></i><i class="way" style="--a:#d9b2e6;--b:#6a1fc4"></i>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<b>Niblings</b>
+<span>Runs on botIQ. Talks through PFC. <a data-studio href="https://studio.niblings.ai/">Niblings Studio</a></span>
+</div>
+</footer>
+</body>
+</html>
