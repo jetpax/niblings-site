@@ -169,14 +169,8 @@ q { quotes: "\201C" "\201D"; }
 /* Fig. 3: ScriptOs on the puck, and one's source */
 .minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .minis div.cap { text-align: center; margin-top: 12px; color: var(--dim); }
-.ball { left: 50%; top: 46%; width: calc(var(--px) * 300); height: calc(var(--px) * 300); transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 34% 28%, #4a4d57, #101115 62%); display: grid; place-items: center; }
-.ball span { width: 52%; height: 52%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #1a2a6c, #0a1030 75%); display: grid; place-items: center; text-align: center; color: #ffd27f; font: 500 calc(var(--px) * 27) / 1.1 var(--body); }
-.die { left: 50%; top: 45%; width: calc(var(--px) * 176); height: calc(var(--px) * 176); transform: translate(-50%, -50%) rotate(-9deg); border-radius: 18%; background: linear-gradient(160deg, #fff, #d9dce0); display: grid; grid-template-columns: repeat(3, 1fr); padding: 13%; gap: 6%; box-shadow: calc(var(--px) * 10) calc(var(--px) * 16) 0 #1b1c20; }
-.die i { border-radius: 50%; }
-.die i.p { background: #101214; }
-.cushion { left: 50%; top: 45%; width: calc(var(--px) * 236); height: calc(var(--px) * 196); transform: translate(-50%, -50%) rotate(-6deg); border-radius: 50%; background: radial-gradient(ellipse at 36% 30%, #ff9aa6, #e0425a 58%, #b3243d); }
-.cushion::after { content: ""; position: absolute; left: 96%; top: 40%; width: 22%; height: 20%; border-radius: 0 30% 30% 0; background: linear-gradient(90deg, #b3243d, #e0425a); }
-.cushion::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: calc(var(--px) * 3) solid rgba(255, 255, 255, 0.22); border-right-color: transparent; border-bottom-color: transparent; }
+.ui .art { display: block; height: auto; }
+.ui .answer { left: 0; right: 0; top: calc(var(--px) * 186); text-align: center; font: 600 calc(var(--px) * 26) / 1.15 var(--body); color: #ffd27f; }
 pre { margin: 0; overflow-x: auto; font: 400 13px/1.6 var(--mono); color: #e8eaec; }
 .code { background: #15171a; border-radius: 14px; padding: 20px 22px; }
 .code .mono { color: #9aa0a8; margin-bottom: 12px; text-transform: none; letter-spacing: 0.02em; }
@@ -408,13 +402,14 @@ footer p { max-width: 62ch; }
 <p class="mono eyebrow">ScriptOs · code written on your Nibling</p>
 <h3>Ask for an app. It writes one.</h3>
 <p>Say <q>make me a magic eight ball</q>. The agent writes a ScriptO, a short Python program, saves it on your Nibling and runs it. The same goes for a die to roll, a breathing timer, or a whoopee cushion for the sofa.</p>
+<p>It draws its own pictures too, with an image model, on a transparent background, so each one sits cleanly on the screen.</p>
 <p>No store reviews it and nothing is reflashed. If you don't like it, say what to change.</p>
 </div>
 <figure>
 <div class="minis">
-<div><div class="mini" role="img" aria-label="The puck showing a magic eight ball that answers Snacks first"><div class="screen"><div class="ui"><span class="ball"><span>Snacks<br>first</span></span><span class="c hint">Ask aloud, then tap the ball</span></div></div></div><div class="cap mono">Magic 8-ball</div></div>
-<div><div class="mini" role="img" aria-label="The puck showing a die that has rolled a five"><div class="screen"><div class="ui"><span class="die"><i class="p"></i><i></i><i class="p"></i><i></i><i class="p"></i><i></i><i class="p"></i><i></i><i class="p"></i></span><span class="c hint">Shake to roll</span></div></div></div><div class="cap mono">Dice roller</div></div>
-<div><div class="mini" role="img" aria-label="The puck showing a pink whoopee cushion"><div class="screen"><div class="ui"><span class="cushion"></span><span class="c hint">Press the puck hard</span></div></div></div><div class="cap mono">Whoopee cushion</div></div>
+<div><div class="mini" role="img" aria-label="The puck showing a glossy black magic eight ball whose window answers Snacks first"><div class="screen"><div class="ui"><img class="art" src="img/scripto-8ball.webp" alt="" width="380" height="380" style="left:calc(var(--px) * 43);top:calc(var(--px) * 28);width:calc(var(--px) * 380)"><span class="answer">Snacks<br>first</span><span class="c hint">Ask aloud, then tap the ball</span></div></div></div><div class="cap mono">Magic 8-ball</div></div>
+<div><div class="mini" role="img" aria-label="The puck showing a white die that has rolled a five"><div class="screen"><div class="ui"><img class="art" src="img/scripto-die.webp" alt="" width="180" height="180" style="left:calc(var(--px) * 113);top:calc(var(--px) * 88);width:calc(var(--px) * 240)"><span class="c hint">Tap or knock to roll</span></div></div></div><div class="cap mono">Dice roller</div></div>
+<div><div class="mini" role="img" aria-label="The puck showing a glossy pink whoopee cushion"><div class="screen"><div class="ui"><img class="art" src="img/scripto-cushion.webp" alt="" width="340" height="340" style="left:calc(var(--px) * 73);top:calc(var(--px) * 40);width:calc(var(--px) * 320)"><span class="c hint">Sit on it: tap the cushion</span></div></div></div><div class="cap mono">Whoopee cushion</div></div>
 </div>
 <div class="code">
 <p class="mono">magic_8ball/main.py · 2 KB · written by your Nibling's agent</p>
@@ -438,7 +433,7 @@ ANSWERS = [
     niblet.hint(<span class="s">"Ask aloud, then tap the ball"</span>)
     <span class="k">await</span> niblet.done()</code></pre>
 </div>
-<figcaption><b>Fig. 2</b>Three ScriptOs the agent made when asked, and part of the eight ball's source as it sits on the puck.</figcaption>
+<figcaption><b>Fig. 2</b>Three ScriptOs the agent made when asked, with the pictures it drew for them, and part of the eight ball's source.</figcaption>
 </figure>
 </div>
 
