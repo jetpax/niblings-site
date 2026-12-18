@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your own Nibling: the setup guide</title>
+<meta name="description" content="What to buy, how to fit the battery, how to set up your Nibling from your browser, and how to use it once it's yours. One step at a time.">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/touch-icon.png">
+<link rel="canonical" href="https://niblings.ai/setup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Niblings">
+<meta property="og:url" content="https://niblings.ai/setup/">
+<meta property="og:title" content="Make your own Nibling">
+<meta property="og:description" content="What to buy, how to fit the battery, how to set it up from your browser, and how to use it. One step at a time.">
+<meta property="og:image" content="https://niblings.ai/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8eaec">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* The setup guide. site.css draws the page, the header, the footer and the puck; this adds the guide's parts. */
+nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.g-meta { color: var(--dim); }
+
+/* The two ways in: before the puck is set up, and after */
+.g-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-bottom: 20px; }
+.g-path { display: flex; flex-direction: column; gap: 16px; padding: 30px 30px 28px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.g-path:hover { border-color: var(--ink); color: var(--ink); }
+.g-path h2 { font-size: clamp(28px, 3vw, 38px); }
+.g-path ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.g-path li { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); font-size: 14.5px; background: var(--paper); }
+.g-path .go { margin-top: auto; padding-top: 8px; font-weight: 550; }
+.g-path.dark { background: var(--ink); border-color: var(--ink); color: #f3f3f5; }
+.g-path.dark .eyebrow { color: #b5bac1; }
+.g-path.dark li { background: #1c1f23; border-color: #3b3e44; color: #d3d6da; }
+.g-path.dark:hover { color: #fff; border-color: var(--signal); }
+
+/* A part's title: its number large, in the signal colour */
+.g-part { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 28px; align-items: end; padding-top: 30px; border-top: 2px solid var(--ink); margin-bottom: 20px; }
+.g-part .n { font: 600 clamp(88px, 11vw, 150px)/0.78 var(--display); letter-spacing: -0.06em; color: var(--signal); }
+.g-part .head { margin-bottom: 0; gap: 12px; }
+
+/* A step of part 1 (Buy, Battery, Set up) or a group of part 2 */
+.g-step { padding-top: 76px; }
+.g-step .head { margin-bottom: 26px; }
+
+/* Nora's tips, in a speech bubble */
+.g-tip { display: flex; align-items: center; gap: 14px; margin: 0 0 34px; }
+.g-tip img { width: 54px; height: 54px; flex: none; border-radius: 50%; background: #000; box-shadow: 0 0 0 3px var(--card), 0 0 0 4px var(--line); }
+.g-tip p { position: relative; padding: 12px 17px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); font-size: 16px; line-height: 1.45; max-width: 32em; }
+.g-tip p::before { content: ""; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; background: var(--card); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: translateY(-50%) rotate(45deg); }
+
+/* The step cards: a drawing above, the words below */
+.g-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 20px; counter-reset: g; }
+.g-card { counter-increment: g; display: flex; flex-direction: column; border-radius: 20px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.g-art { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 20px; background: #dde0e3; border-bottom: 1px solid var(--line); overflow: hidden; }
+.g-art > .mini { width: min(64%, 196px); }
+.g-art > svg { width: 100%; height: 100%; }
+.g-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; }
+.g-body::before { content: counter(g, decimal-leading-zero); font: 500 13px/1 var(--mono); letter-spacing: 0.1em; color: var(--signal-ink); }
+.g-body h3 { font-size: 22px; letter-spacing: -0.02em; }
+.g-body p { color: #3a4048; font-size: 16px; line-height: 1.55; }
+.g-body table { min-width: 0; font-size: 14.5px; margin-top: 4px; }
+.g-body th, .g-body td { padding: 9px 10px 9px 0; }
+.g-body thead th { font: 600 14px/1.2 var(--display); padding-bottom: 8px; }
+.g-body tbody th { width: auto; font-size: 11px; }
+.g-body td:nth-child(2) { width: auto; }
+.g-note { margin-top: 26px; padding: 16px 20px; border-left: 3px solid var(--signal); background: var(--card); border-radius: 0 12px 12px 0; color: #3a4048; max-width: 46em; }
+
+/* Buy: the puck, and the rest you need */
+.g-buy { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.g-product { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 26px; align-items: center; padding: 28px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+.g-product .words { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.g-product h3 { font-size: clamp(22px, 2.1vw, 27px); }
+.g-product p { color: #3a4048; font-size: 16px; }
+.g-product .specs { color: var(--dim); }
+.g-product .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.g-needs { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.g-needs li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.g-needs svg { width: 36px; height: 36px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.g-needs b { display: block; font-weight: 600; line-height: 1.3; margin-bottom: 3px; }
+.g-needs span { color: #3a4048; font-size: 15.5px; line-height: 1.5; }
+.g-needs-title { margin-bottom: 4px; color: var(--dim); }
+
+/* Drawings of Studio in a browser, in its own colours */
+.g-win { width: 100%; max-width: 300px; border-radius: 12px; background: #fff; text-align: left; font-size: 12.5px; line-height: 1.4; color: var(--ink);
+  box-shadow: 0 18px 30px -18px rgba(16, 18, 20, 0.5), 0 0 0 1px rgba(16, 18, 20, 0.12); overflow: hidden; }
+.g-bar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; background: #eef0f2; border-bottom: 1px solid #dde0e3; }
+.g-bar i { width: 8px; height: 8px; border-radius: 50%; background: #c9cdd2; flex: none; }
+.g-url { margin-left: 6px; flex: 1; min-width: 0; padding: 3px 10px; border-radius: 999px; background: #fff; font: 500 10.5px/1.4 var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-pane { display: flex; flex-direction: column; gap: 9px; padding: 14px 16px 16px; }
+.g-pane > b { font: 600 15px/1.2 var(--display); letter-spacing: -0.01em; }
+.g-pane small { color: var(--dim); font-size: 11.5px; line-height: 1.4; }
+.g-brand { display: flex; align-items: center; gap: 8px; font: 650 15px/1 var(--display); letter-spacing: -0.02em; }
+.g-brand img { width: 22px; height: 22px; }
+.g-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.g-btn { display: inline-block; padding: 6px 13px; border-radius: 999px; background: var(--ink); color: #fff; font: 550 11.5px/1.2 var(--display); }
+.g-btn.line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.g-field { display: flex; flex-direction: column; gap: 4px; }
+.g-field > span { font: 500 9.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.g-field > em { font-style: normal; padding: 6px 10px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #c3c8ce; }
+.g-prog { height: 5px; border-radius: 999px; background: #e3e6e9; overflow: hidden; }
+.g-prog i { display: block; width: 46%; height: 100%; background: var(--signal); animation: fill 4s ease-in-out infinite alternate; }
+@keyframes fill { from { width: 22%; } to { width: 78%; } }
+.g-list { display: flex; flex-direction: column; border-radius: 8px; box-shadow: inset 0 0 0 1px #dde0e3; overflow: hidden; }
+.g-list span { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; border-top: 1px solid #e6e8ea; }
+.g-list span:first-child { border-top: 0; }
+.g-list .on { background: #f6e1d8; font-weight: 550; }
+.g-list .dim { color: var(--dim); }
+.g-dialog { width: 100%; max-width: 290px; border-radius: 10px; background: #fff; padding: 14px 14px 12px; text-align: left; font-size: 12px; line-height: 1.4; color: #202124;
+  box-shadow: 0 20px 36px -16px rgba(16, 18, 20, 0.55), 0 0 0 1px rgba(16, 18, 20, 0.14); display: flex; flex-direction: column; gap: 10px; }
+.g-dialog .g-list .on { background: #e8f0fe; }
+.g-qr { width: 92px; height: 92px; padding: 6px; background: #fff; border-radius: 6px; box-shadow: inset 0 0 0 1px #dde0e3; align-self: center; }
+.g-qr svg { display: block; width: 100%; height: 100%; }
+
+/* The puck's screen, in the guide's drawings */
+.ui .top { top: calc(var(--px) * 30); font: 500 calc(var(--px) * 18) / 1 var(--mono); letter-spacing: 0.04em; color: #b8c4ff; }
+.ui .pic { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.ui .wake { bottom: calc(var(--px) * 26); font: 400 calc(var(--px) * 40) / 1 var(--body); color: #8d9198; animation: rise 1.4s ease-in-out infinite; }
+@keyframes rise { from { transform: translateY(calc(var(--px) * 10)); opacity: 0.4; } to { transform: translateY(calc(var(--px) * -10)); opacity: 1; } }
+.ui .lens { left: calc(var(--px) * 173); top: calc(var(--px) * 173); width: calc(var(--px) * 120); height: calc(var(--px) * 120); opacity: 0.9; }
+.mini.asleep .screen::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.72); }
+.g-tag { position: absolute; font: 500 11px/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: var(--card); padding: 5px 9px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line); }
+
+/* Help */
+.g-faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 48px; margin: 0; }
+.g-faq div { padding: 18px 0; border-top: 1px solid var(--line); }
+.g-faq dt { font-weight: 600; margin-bottom: 4px; }
+.g-faq dd { margin: 0; color: #3a4048; }
+.g-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 56px; padding: 30px; border-radius: 22px; background: var(--ink); color: #f3f3f5; }
+.g-end p { font: 600 clamp(26px, 3vw, 36px)/1.1 var(--display); letter-spacing: -0.03em; }
+.g-end p span { color: #9aa0a8; font-weight: 400; }
+.g-end .btn { border-color: #fff; color: #fff; }
+.g-end .btn:hover { background: #fff; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .g-buy, .g-product { grid-template-columns: minmax(0, 1fr); }
+  .g-product .mini { width: min(60%, 220px); justify-self: center; }
+}
+@media (max-width: 760px) {
+  .g-paths { grid-template-columns: minmax(0, 1fr); }
+  .g-part { grid-template-columns: minmax(0, 1fr); }
+  .g-step { padding-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-prog i, .ui .wake { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#buy">Skip to what to buy</a>
+
+<!-- Arrowheads for the drawings -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff4f1a"/></marker>
+    <radialGradient id="alu" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".55" stop-color="#c9ced4"/><stop offset="1" stop-color="#9aa0a8"/></radialGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".6" stop-color="#bfc5cc"/><stop offset="1" stop-color="#8e949c"/></linearGradient>
+  </defs>
+</svg>
+
+<header>
+<div class="wrap">
+<a class="brand" href="../"><img src="../img/mark.svg" alt="" width="30" height="30">Niblings</a>
+<nav aria-label="Sections">
+<a href="../#does">What it does</a>
+<a href="../#data">Your data</a>
+<a href="../#apps">Apps</a>
+<a href="../#compare">Compare</a>
+<a href="../#platforms">For platforms</a>
+<a href="./" aria-current="page">Setup</a>
+<a class="btn btn-ink" data-goatcounter-click="to-studio" href="https://studio.niblings.ai/">Open Studio</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" style="padding: 0">
+<div class="wrap">
+<div class="words">
+<p class="mono eyebrow">Setup guide · Buy · Battery · Set up · Use</p>
+<h1>Make your own Nibling.</h1>
+<p class="lede">What to buy, how to fit the battery, how to set it up from your browser, and how to use it once it's yours. One step at a time.</p>
+<div class="row">
+<a class="btn btn-ink" href="#buy">Start here</a>
+<a class="btn btn-line" href="#use">It's set up already</a>
+</div>
+<p class="mono g-meta">No subscription · No Niblings account</p>
+</div>
+<figure class="fig1">
+<div class="stage">
+<div class="puck" role="img" aria-label="The Niblings puck in a call: Nora sways on its screen above her name and the words In call, with the call's time at the top.">
+<span class="key key-call"></span><span class="key key-end"></span>
+<div class="rim"></div>
+<span class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<div class="glass"><div class="screen"><div class="ui">
+<svg class="ring" viewBox="0 0 466 466" aria-hidden="true"><circle class="base" cx="233" cy="233" r="224"/><circle class="you" cx="233" cy="233" r="224" pathLength="360"/><circle class="her" cx="233" cy="233" r="224" pathLength="360"/></svg>
+<span class="c top">0:42 &nbsp;138 s left</span>
+<span class="sway"></span>
+<span class="c who">Nora</span>
+<span class="c state">IN CALL</span>
+</div></div></div>
+</div>
+<ul class="keys mono">
+<li><b>Large key</b> Call</li>
+<li><b>Small key</b> Hang up</li>
+</ul>
+</div>
+</figure>
+</div>
+</section>
+
+<div class="wrap g-paths">
+<a class="g-path" href="#buy">
+<p class="mono eyebrow">Part 1 · Before</p>
+<h2>I don't have one yet.</h2>
+<ul><li>Buy</li><li>Fit the battery</li><li>Set up</li></ul>
+<span class="go">Start here ↓</span>
+</a>
+<a class="g-path dark" href="#use">
+<p class="mono eyebrow">Part 2 · After</p>
+<h2>Mine is set up.</h2>
+<ul><li>First call</li><li>Pictures and apps</li><li>The keys</li><li>Make her yours</li><li>The agent</li><li>Help</li></ul>
+<span class="go">Go to part 2 ↓</span>
+</a>
+</div>
+
+<!-- Part 1 -->
+<section id="before">
+<div class="wrap">
+<div class="g-part">
+<span class="n" aria-hidden="true">1</span>
+<div class="head">
+<p class="mono eyebrow">Part 1 · Before</p>
+<h2>Buy it, fit the battery, set it up.</h2>
+<p>Three steps. Done already? <a href="#use">Go to part 2.</a></p>
+</div>
+</div>
+
+<!-- 01 Buy -->
+<div class="g-step" id="buy">
+<div class="head">
+<p class="mono eyebrow">01 · Buy</p>
+<h2>What you need</h2>
+<p>Your Nibling lives on a small round puck that you buy from Waveshare. Everything else happens in your browser.</p>
+</div>
+<div class="g-tip"><img src="../img/nora-avatar.webp" alt="" width="54" height="54"><p>Get the one with the battery in the box. Its name doesn't end in -EN.</p></div>
+<div class="g-buy">
+<div class="g-product">
+<div class="mini" role="img" aria-label="The puck, its screen dark"><div class="screen"><div class="ui"><img class="lens" src="../img/mark.svg" alt=""></div></div></div>
+<div class="words">
+<p class="mono eyebrow">1 × puck</p>
+<h3>Waveshare ESP32-S3 Touch AMOLED 1.75C</h3>
+<p>A round 1.75-inch AMOLED touch screen in an aluminium case, with two microphones, a speaker, Wi-Fi and a USB-C port. Choose the ESP32-S3-Touch-AMOLED-1.75C, which comes with a 3.7 V battery: the -EN version has none.</p>
+<p class="mono specs">466 × 466 AMOLED · Two mics · USB-C</p>
+<a class="btn btn-ink" data-goatcounter-click="to-waveshare" href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm">At Waveshare ↗</a>
+</div>
+</div>
+<div>
+<p class="mono g-needs-title">You also need</p>
+<ul class="g-needs">
+<li><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 30c0-6 4-8 9-8s7-3 7-8V8"/><rect x="18" y="2" width="8" height="7" rx="2"/><path d="M20.5 2V0M23.5 2V0"/></svg><div><b>A USB-C cable that carries data</b><span>Some cables only charge. Setup needs one that carries data too.</span></div></li>
+<li><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="7" width="26" height="17" rx="2"/><path d="M2 28h32"/></svg><div><b>A computer with Chrome or Edge</b><span>Setup talks to the puck over USB, from the browser. A phone, or Safari, can't.</span></div></li>
+<li><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 14a20 20 0 0 1 28 0M9 19a13 13 0 0 1 18 0M14 24a6 6 0 0 1 8 0"/><circle cx="18" cy="29" r="1.6" fill="currentColor"/></svg><div><b>Wi-Fi on 2.4 GHz</b><span>The puck only sees 2.4 GHz networks. Most home Wi-Fi has one, and so does a phone's hotspot.</span></div></li>
+<li><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="9" width="28" height="18" rx="9"/><path d="M11 18h0M15 15v6M19 13v10M23 15v6M27 18h0"/></svg><div><b>A Nuance Live account</b><span>Nora's voice and face come from Nuance Live. Setup asks for your API key. <a data-goatcounter-click="to-nuance" href="https://platform.nuancelabs.ai/api-keys">Get one ↗</a></span></div></li>
+<li><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="12" cy="18" r="6"/><path d="M18 18h14M27 18v5M31 18v4"/></svg><div><b>An OpenRouter key</b><span>The agent thinks, and draws Nora's pictures, with the model you choose. One <a data-goatcounter-click="to-openrouter" href="https://openrouter.ai/">OpenRouter</a> key covers both. The agent can also think with a model on your own machine.</span></div></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 02 Battery -->
+<div class="g-step" id="battery">
+<div class="head">
+<p class="mono eyebrow">02 · Battery</p>
+<h2>Fit the battery</h2>
+<p>The battery goes inside the case, on a single plug. Five steps, a few minutes. Already in? <a href="#setup">Skip to setup.</a></p>
+</div>
+<div class="g-tip"><img src="../img/nora-avatar.webp" alt="" width="54" height="54"><p>No screwdriver. The back unscrews by hand.</p></div>
+<ol class="g-cards">
+<li class="g-card">
+<div class="g-art"><svg viewBox="0 0 240 180" role="img" aria-label="The puck lying screen down on a cloth">
+<path d="M14 132q26-12 52 0t52 0 52 0 52 0v28H14z" fill="#c6ccd3"/>
+<path d="M14 132q26-12 52 0t52 0 52 0 52 0" fill="none" stroke="#9aa0a8" stroke-width="1.5"/>
+<rect x="58" y="96" width="124" height="30" rx="13" fill="url(#side)" stroke="#101214" stroke-width="1.5"/>
+<rect x="66" y="120" width="108" height="7" rx="3.5" fill="#000"/>
+<text x="120" y="56" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.2" fill="#505761">SCREEN DOWN</text>
+<path d="M120 63V112" stroke="#ff4f1a" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+</svg></div>
+<div class="g-body"><h3>Lay it face down</h3><p>On a soft cloth, so the glass doesn't scratch.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><svg viewBox="0 0 240 180" role="img" aria-label="The back of the puck with an arrow turning anticlockwise">
+<circle cx="120" cy="92" r="60" fill="url(#alu)" stroke="#101214" stroke-width="1.5"/>
+<circle cx="120" cy="92" r="47" fill="none" stroke="#8e949c" stroke-width="1.2"/>
+<circle cx="120" cy="92" r="33" fill="none" stroke="#a9afb6" stroke-width="1" stroke-dasharray="2 4"/>
+<path d="M191.4 118A76 76 0 1 0 45.2 79" fill="none" stroke="#ff4f1a" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="120" y="176" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.2" fill="#505761">ANTICLOCKWISE</text>
+</svg></div>
+<div class="g-body"><h3>Unscrew the back</h3><p>Press your palm on the aluminium back and turn it anticlockwise. Lift it off.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><svg viewBox="0 0 240 180" role="img" aria-label="The open puck: a battery's two wires go to the socket marked BAT">
+<circle cx="140" cy="92" r="66" fill="#cfd4da" stroke="#101214" stroke-width="1.5"/>
+<circle cx="140" cy="92" r="56" fill="#2c5b86"/>
+<rect x="118" y="58" width="44" height="30" rx="3" fill="#1f4466"/>
+<rect x="160" y="112" width="22" height="13" rx="2" fill="#f3f4f5" stroke="#101214" stroke-width="1.2"/>
+<text x="171" y="138" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="600" fill="#fff">BAT</text>
+<rect x="10" y="30" width="58" height="46" rx="6" fill="#e8eaec" stroke="#101214" stroke-width="1.5"/>
+<text x="39" y="57" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#101214">3.7 V</text>
+<path d="M50 76c4 30 40 46 106 44" fill="none" stroke="#d9332b" stroke-width="2.4"/>
+<path d="M56 76c4 26 36 40 100 40" fill="none" stroke="#202124" stroke-width="2.4"/>
+<path d="M120 150l34-24" stroke="#ff4f1a" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+</svg></div>
+<div class="g-body"><h3>Plug the battery in</h3><p>Its lead goes into the small two-pin socket marked BAT. It fits only one way, so don't force it.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><svg viewBox="0 0 240 180" role="img" aria-label="The battery lying flat inside the open puck, its wires inside the rim">
+<circle cx="120" cy="92" r="66" fill="#cfd4da" stroke="#101214" stroke-width="1.5"/>
+<circle cx="120" cy="92" r="56" fill="#2c5b86"/>
+<rect x="140" y="112" width="22" height="13" rx="2" fill="#f3f4f5" stroke="#101214" stroke-width="1.2"/>
+<path d="M128 104c10 6 14 10 14 12" fill="none" stroke="#d9332b" stroke-width="2.2"/>
+<path d="M124 106c10 6 16 9 17 11" fill="none" stroke="#202124" stroke-width="2.2"/>
+<rect x="88" y="62" width="62" height="46" rx="6" fill="#e8eaec" stroke="#101214" stroke-width="1.5"/>
+<text x="119" y="89" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#101214">3.7 V</text>
+</svg></div>
+<div class="g-body"><h3>Lay it flat</h3><p>In the middle, over the board, with the wires inside the rim and clear of the thread.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><svg viewBox="0 0 240 180" role="img" aria-label="The back of the puck with an arrow turning clockwise">
+<circle cx="120" cy="92" r="60" fill="url(#alu)" stroke="#101214" stroke-width="1.5"/>
+<circle cx="120" cy="92" r="47" fill="none" stroke="#8e949c" stroke-width="1.2"/>
+<path d="M104 93l11 11 22-24" fill="none" stroke="#101214" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48.6 118A76 76 0 1 1 194.8 79" fill="none" stroke="#ff4f1a" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="120" y="176" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.2" fill="#505761">CLOCKWISE</text>
+</svg></div>
+<div class="g-body"><h3>Screw the back on</h3><p>Turn it clockwise, by hand, until it stops.</p></div>
+</li>
+</ol>
+<p class="g-note">The battery charges from the USB-C port. It's a lithium battery: don't bend it or pierce it, and don't use it if it swells.</p>
+</div>
+
+<!-- 03 Set up -->
+<div class="g-step" id="setup">
+<div class="head">
+<p class="mono eyebrow">03 · Set up</p>
+<h2>Set it up from your browser</h2>
+<p>Niblings Studio puts everything on the puck: its system, Nora's face, the agent and Niblings itself. You do it once, from a computer, and it takes a few minutes.</p>
+</div>
+<div class="g-tip"><img src="../img/nora-avatar.webp" alt="" width="54" height="54"><p>Keep the cable in until Studio says it's done.</p></div>
+<ol class="g-cards">
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Niblings Studio open in a browser, ready to set up a new puck">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai</span></div>
+<div class="g-pane"><span class="g-brand"><img src="../img/mark.svg" alt="">Niblings Studio</span><small>Set up your Nibling from your browser.</small><div class="g-row"><span class="g-btn">Set up a new puck</span></div></div>
+</div></div>
+<div class="g-body"><h3>Open Niblings Studio</h3><p>On a computer, in Chrome or Edge, go to <a data-goatcounter-click="to-studio-setup" href="https://studio.niblings.ai/?setup">studio.niblings.ai</a> and start setting up a new puck. There's nothing to sign up for.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Studio asking you to plug in your puck, with a Connect button">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai</span></div>
+<div class="g-pane"><b>Plug in your puck</b><small>Plug your puck into this computer with a USB-C cable, then press Connect.</small><div class="g-row"><span class="g-btn">Connect</span></div></div>
+</div></div>
+<div class="g-body"><h3>Plug it in</h3><p>Connect the puck to the computer with the USB-C cable, then press Connect.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-dialog" role="img" aria-label="The browser's list of serial ports, with USB JTAG/serial debug unit chosen">
+<span>studio.niblings.ai wants to connect to a serial port</span>
+<div class="g-list"><span class="on">USB JTAG/serial debug unit</span></div>
+<div class="g-row" style="justify-content: flex-end"><span class="g-btn line">Cancel</span><span class="g-btn">Connect</span></div>
+</div></div>
+<div class="g-body"><h3>Choose the puck</h3><p>In the list that opens, choose <b>USB JTAG/serial debug unit</b> and press Connect. Not in the list? Try another cable: some only charge.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Studio installing, with fields for the Nibling's name and the Nuance API key">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai</span></div>
+<div class="g-pane"><small>Keep the cable in</small><div class="g-prog"><i></i></div>
+<label class="g-field"><span>Name</span><em>Nora</em></label>
+<label class="g-field"><span>Nuance API key</span><em>nk_••••••••••••</em></label>
+<div class="g-row"><span class="g-btn">Use this key</span><span class="g-btn line">Skip for now</span></div></div>
+</div></div>
+<div class="g-body"><h3>Name it, add your key</h3><p>While Studio installs, give your Nibling a name of up to 12 letters, and paste your Nuance API key. You can skip the key and add it later, on the Persona page.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Studio listing Wi-Fi networks, with one chosen">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai</span></div>
+<div class="g-pane"><b>Choose your Wi-Fi</b><div class="g-list"><span class="on">Home <span>✓</span></span><span class="dim">Another network…</span></div>
+<div class="g-row" style="align-items: flex-end; flex-wrap: nowrap"><label class="g-field" style="flex: 1"><span>Password</span><em>••••••••</em></label><span class="g-btn">Join</span></div></div>
+</div></div>
+<div class="g-body"><h3>Choose your Wi-Fi</h3><p>Pick your network and type its password. The one your phone is on is a good choice. The puck restarts and joins it.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="mini" role="img" aria-label="The puck with Nora on its screen, set up"><div class="screen"><div class="ui"><span class="sway"></span><span class="c who">Nora</span></div></div></div></div>
+<div class="g-body"><h3>Wait for Nora</h3><p>Niblings and its agent go on over Wi-Fi, which takes a few minutes. When Nora appears on the screen, it's yours.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Studio showing a code to scan with your phone">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai</span></div>
+<div class="g-pane"><b>Add your phone</b><div class="g-qr"><svg viewBox="-1 -1 23 23" aria-hidden="true"><path fill="#101214" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM12 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM11 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1z"/></svg></div><small style="text-align: center">Scan this with your phone's camera.</small></div>
+</div></div>
+<div class="g-body"><h3>Add your phone</h3><p>Studio shows a code. Scan it with your phone to open Niblings Studio there, already connected to your puck.</p></div>
+</li>
+</ol>
+<div class="row" style="margin-top: 30px"><a class="btn btn-ink" data-goatcounter-click="to-studio-setup" href="https://studio.niblings.ai/?setup">Start setup in Niblings Studio ↗</a></div>
+
+<h3 style="margin: 56px 0 18px">If something goes wrong</h3>
+<dl class="g-faq">
+<div><dt>“This browser can't reach USB.”</dt><dd>Use Chrome or Edge, on a computer.</dd></div>
+<div><dt>The puck isn't in the list.</dt><dd>Push the cable all the way in. If that doesn't help, try another cable: some only charge.</dd></div>
+<div><dt>It can't find my Wi-Fi.</dt><dd>The puck sees 2.4 GHz networks only. On an iPhone's hotspot, turn on Maximize Compatibility.</dd></div>
+<div><dt>“Niblings didn't install on your puck.”</dt><dd>Press Try again.</dd></div>
+<div><dt>The cable came out.</dt><dd>Plug it back in and open setup again. It carries on from where the puck is.</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<!-- Part 2 -->
+<section id="use" style="padding-top: 40px">
+<div class="wrap">
+<div class="g-part">
+<span class="n" aria-hidden="true">2</span>
+<div class="head">
+<p class="mono eyebrow">Part 2 · After</p>
+<h2>Call her, then make her yours.</h2>
+<p>Everything your Nibling does, a card at a time.</p>
+</div>
+</div>
+
+<div class="g-step" id="call">
+<div class="head">
+<p class="mono eyebrow">Calls</p>
+<h2>Your first call</h2>
+</div>
+<div class="g-tip"><img src="../img/nora-avatar.webp" alt="" width="54" height="54"><p>Talk to me as you'd talk to a friend. You can cut in whenever you like.</p></div>
+<ol class="g-cards">
+<li class="g-card">
+<div class="g-art"><div class="mini" role="img" aria-label="The puck in a call with Nora"><div class="screen"><div class="ui">
+<svg class="ring" viewBox="0 0 466 466" aria-hidden="true"><circle class="base" cx="233" cy="233" r="224"/><circle class="her" cx="233" cy="233" r="224" pathLength="360"/></svg>
+<span class="c top">0:03 &nbsp;177 s left</span><span class="sway"></span><span class="c who">Nora</span><span class="c state">IN CALL</span></div></div></div>
+<span class="g-tag" style="right: 14px; top: 16px">Large key</span></div>
+<div class="g-body"><h3>Call</h3><p>Press the large key. It rings while it connects, then Nora says hello.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="mini" role="img" aria-label="The puck in a call, its ring lit as you speak"><div class="screen"><div class="ui">
+<svg class="ring" viewBox="0 0 466 466" aria-hidden="true"><circle class="base" cx="233" cy="233" r="224"/><circle class="you" cx="233" cy="233" r="224" pathLength="360"/><circle class="her" cx="233" cy="233" r="224" pathLength="360"/></svg>
+<span class="c top">0:21 &nbsp;159 s left</span><span class="sway"></span><span class="c who">Nora</span><span class="c state">IN CALL</span></div></div></div></div>
+<div class="g-body"><h3>Talk over her</h3><p>It's a real call, both ways at once. Cut in mid-sentence and she stops to listen. The puck cancels its own echo, so she never hears herself.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="mini" role="img" aria-label="The puck between calls, Nora on its screen"><div class="screen"><div class="ui"><span class="sway"></span><span class="c who">Nora</span></div></div></div>
+<span class="g-tag" style="right: 14px; bottom: 16px">Small key</span></div>
+<div class="g-body"><h3>Hang up</h3><p>Press the small key. A call also ends by itself after three minutes, so one left on doesn't use up your Nuance account.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="mini" role="img" aria-label="The puck showing a picture Nora drew: a space station over Europa, with Jupiter behind it"><div class="screen"><div class="ui"><img class="pic" src="../img/europa.jpg" alt="" width="466" height="466"></div></div></div></div>
+<div class="g-body"><h3>Ask for a picture</h3><p>Ask her to draw something. The screen says Drawing, and a few seconds later the picture fills it. <a href="https://bloodynora.ai/">Watch it happen.</a></p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="mini" role="img" aria-label="The puck running a magic eight ball the agent wrote"><div class="screen"><div class="ui"><img class="art" src="../img/scripto-8ball.webp" alt="" width="380" height="380" style="left:calc(var(--px) * 43);top:calc(var(--px) * 28);width:calc(var(--px) * 380)"><span class="answer">Snacks<br>first</span><span class="c hint">Ask aloud, then tap the ball</span></div></div></div></div>
+<div class="g-body"><h3>Ask for an app</h3><p>Ask for a magic eight ball, a dice roller or a breathing timer. The agent writes it, a little app we call a niblet, and it opens when you hang up. The small key closes it.</p></div>
+</li>
+</ol>
+</div>
+
+<div class="g-step" id="keys">
+<div class="head">
+<p class="mono eyebrow">The puck</p>
+<h2>Two keys and a touch screen</h2>
+</div>
+<ol class="g-cards">
+<li class="g-card">
+<div class="g-art"><div class="mini" role="img" aria-label="The puck with Nora on its screen"><div class="screen"><div class="ui"><span class="sway"></span><span class="c who">Nora</span></div></div></div>
+<span class="g-tag" style="right: 14px; top: 16px">Large</span><span class="g-tag" style="right: 14px; bottom: 16px">Small</span></div>
+<div class="g-body"><h3>The keys</h3>
+<table>
+<thead><tr><th scope="col"><span class="skip">How</span></th><th scope="col">Large key</th><th scope="col">Small key</th></tr></thead>
+<tbody>
+<tr><th scope="row">Press</th><td>Call</td><td>Hang up, or close an app</td></tr>
+<tr><th scope="row">Hold</th><td>Turn off, outside a call</td><td>&nbsp;</td></tr>
+</tbody>
+</table>
+<p>Turned off, it comes back on with a press of the large key.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="mini asleep" role="img" aria-label="The puck's screen dark, with an arrow showing a swipe up from its bottom edge"><div class="screen"><div class="ui"><span class="sway"></span><span class="c who">Nora</span></div></div></div>
+<span class="g-tag" style="left: 50%; bottom: 12px; transform: translateX(-50%)">Swipe up ↑</span></div>
+<div class="g-body"><h3>The screen</h3><p>It dims after two minutes and goes dark after ten. A dark screen ignores the keys, so nothing calls from your pocket: swipe up from its bottom edge to wake it. A touch shows the details.</p></div>
+</li>
+</ol>
+</div>
+
+<div class="g-step" id="yours">
+<div class="head">
+<p class="mono eyebrow">Niblings Studio</p>
+<h2>Make her yours</h2>
+<p>Open <a data-goatcounter-click="to-studio" href="https://studio.niblings.ai/">Niblings Studio</a> on your phone or computer. It connects straight to your puck.</p>
+</div>
+<ol class="g-cards">
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Studio's Persona page: name, personality and scene">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai · Persona</span></div>
+<div class="g-pane"><label class="g-field"><span>Name</span><em>Nora</em></label><label class="g-field"><span>Personality</span><em>Warm, curious, a little cheeky</em></label><label class="g-field"><span>Scene</span><em>By the fire, after dinner</em></label></div>
+</div></div>
+<div class="g-body"><h3>Persona</h3><p>Her name, her personality and the scene she's in, on the Persona page. Her Nuance API key goes there too.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Studio's menu: Persona, Colours, Face and Agent">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai</span></div>
+<div class="g-pane"><div class="g-list"><span>Persona</span><span class="on">Face</span><span>Colours</span><span>Agent</span></div></div>
+</div></div>
+<div class="g-body"><h3>Face and colours</h3><p>Choose her face on the Face page, and the puck's colourway on the Colours page.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Studio's Agent page: a model and an OpenRouter key">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai · Agent</span></div>
+<div class="g-pane"><label class="g-field"><span>Model</span><em>google/gemini-3.8-flash</em></label><label class="g-field"><span>OpenRouter key</span><em>sk-or-••••••••••</em></label><small>Every weekday at seven: the weather and my first meeting.</small></div>
+</div></div>
+<div class="g-body"><h3>The agent</h3><p>On the Agent page, choose the model it thinks with and add your OpenRouter key. Then tell it once, <q>every weekday at seven, send me the weather</q>, and it does.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="A Telegram chat with Nora's bot">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">Telegram · Nora</span></div>
+<div class="g-pane"><div class="g-list"><span>Morning. 9° and dry until four.</span></div><div class="g-list" style="align-self: flex-end"><span class="on">remind me to call the dentist at lunch</span></div><div class="g-list"><span>Will do. I'll message you at 12:30.</span></div></div>
+</div></div>
+<div class="g-body"><h3>Telegram</h3><p>Make a bot with <a href="https://t.me/BotFather">@BotFather</a>, then give its token and your chat id on the Agent page. The agent messages you there as Nora, and you can write back.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Studio's About page with Add a phone or computer, showing a code">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai · About</span></div>
+<div class="g-pane"><b>Add a phone or computer</b><div class="g-qr"><svg viewBox="-1 -1 23 23" aria-hidden="true"><path fill="#101214" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM12 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM11 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1z"/></svg></div></div>
+</div></div>
+<div class="g-body"><h3>Another phone or computer</h3><p>On a page that's connected, open About, then Add a phone or computer, and scan the code.</p></div>
+</li>
+<li class="g-card">
+<div class="g-art"><div class="g-win" role="img" aria-label="Studio's Software update, up to date">
+<div class="g-bar"><i></i><i></i><i></i><span class="g-url">studio.niblings.ai · About</span></div>
+<div class="g-pane"><b>Software update</b><div class="g-list"><span>Niblings <span class="dim">Up to date</span></span><span>Agent <span class="dim">Up to date</span></span><span>System <span class="dim">Up to date</span></span></div></div>
+</div></div>
+<div class="g-body"><h3>Updates</h3><p>New versions come through Studio, when you ask for them: About, then Software update.</p></div>
+</li>
+</ol>
+</div>
+
+<div class="g-step" id="help">
+<div class="head">
+<p class="mono eyebrow">Help</p>
+<h2>Something wrong?</h2>
+</div>
+<dl class="g-faq">
+<div><dt>She doesn't answer.</dt><dd>Check her Nuance API key on the Persona page, and that your Nuance account still has credit.</dd></div>
+<div><dt>She can't draw.</dt><dd>Pictures use the agent's model. Add your OpenRouter key on the Agent page.</dd></div>
+<div><dt>The screen is dark.</dt><dd>Swipe up from its bottom edge. If nothing happens, press the large key: the puck may be off.</dd></div>
+<div><dt>Studio won't connect.</dt><dd>The puck talks to one Studio page at a time. Close Studio on your other devices, wait three minutes, and try again.</dd></div>
+<div><dt>Start again from scratch.</dt><dd>Run <a href="#setup">setup</a> again with the cable. It erases everything on the puck first, the agent's memory included.</dd></div>
+<div><dt>Something else.</dt><dd>Write to <a href="mailto:hello@niblings.ai?subject=Setup">hello@niblings.ai</a>, and say which step you're on.</dd></div>
+</dl>
+<div class="g-end">
+<p>Then press the large key. <span>She's been waiting.</span></p>
+<a class="btn" href="../">Back to niblings.ai</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<b>Niblings</b>
+<p>Runs on botIQ. The agent is PFC. <a data-goatcounter-click="to-studio" href="https://studio.niblings.ai/">Niblings Studio</a> · <a href="https://scriptohub.ai/">ScriptoHub</a></p>
+<p>Niblings is an independent project, not affiliated with Meta or Waveshare. Muse and Muse Charm are Meta's trademarks.</p>
+</div>
+</footer>
+<script data-goatcounter="https://niblings.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
