@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pucks: what a Nibling runs on</title>
+<meta name="description" content="A Nibling runs on a small round board from Waveshare. The ones it knows, what each one has, and where to buy it.">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/touch-icon.png">
+<link rel="canonical" href="https://niblings.ai/pucks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Niblings">
+<meta property="og:url" content="https://niblings.ai/pucks/">
+<meta property="og:title" content="Pucks: what a Nibling runs on">
+<meta property="og:description" content="The round boards a Nibling runs on, what each one has, and where to buy it.">
+<meta property="og:image" content="https://niblings.ai/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8eaec">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* The pucks. site.css draws the page, the header, the footer and the small puck; this adds the cards. */
+.p-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.p-card { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 26px; align-items: center; padding: 28px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+.p-card .words { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.p-card h2 { font-size: clamp(22px, 2.1vw, 27px); letter-spacing: -0.02em; }
+.p-card p { color: #3a4048; font-size: 16px; }
+.p-card .price { font: 600 clamp(26px, 2.6vw, 32px)/1 var(--display); letter-spacing: -0.03em; color: var(--ink); }
+.p-card .price span { font: 400 15px/1.4 var(--body); letter-spacing: 0; color: var(--dim); }
+.p-card .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.ui .lens { left: calc(var(--px) * 173); top: calc(var(--px) * 173); width: calc(var(--px) * 120); height: calc(var(--px) * 120); opacity: 0.9; }
+/* The bare board: no aluminium case, only the screen's black edge */
+.mini.bare { background: radial-gradient(circle at 30% 24%, #3a3e44, #15171a 62%); box-shadow: 0 18px 28px -14px rgba(16, 18, 20, 0.45); padding: 3.5%; }
+.mini.bare > .screen { box-shadow: 0 0 0 1.5px #2b2e33; }
+#differences td { font-weight: 400; color: #23272c; width: 41%; }
+.p-both { margin: 30px 0 0; color: #3a4048; max-width: 60em; }
+.p-both b { color: var(--ink); font-weight: 600; }
+.p-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 30px; border-radius: 22px; background: var(--ink); color: #f3f3f5; }
+.p-end p { font: 600 clamp(24px, 2.8vw, 34px)/1.15 var(--display); letter-spacing: -0.03em; }
+.p-end p span { color: #9aa0a8; font-weight: 400; }
+.p-end p a { color: #fff; }
+.p-end .btn { border-color: #fff; color: #fff; }
+.p-end .btn:hover { background: #fff; color: var(--ink); }
+@media (max-width: 1000px) { .p-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .p-card { grid-template-columns: minmax(0, 1fr); }
+  .p-card .mini { width: min(56%, 200px); justify-self: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<a class="brand" href="../"><img src="../img/mark.svg" alt="" width="30" height="30">Niblings</a>
+<nav aria-label="Sections">
+<a href="../#does">What it does</a>
+<a href="../#data">Your data</a>
+<a href="../#apps">Apps</a>
+<a href="../#compare">Compare</a>
+<a href="../#platforms">For platforms</a>
+<a href="../setup/">Setup</a>
+<a class="btn btn-ink" data-goatcounter-click="to-studio" href="https://studio.niblings.ai/">Open Studio</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section>
+<div class="wrap">
+<div class="head">
+<p class="mono eyebrow">Pucks</p>
+<h1>Pick your puck.</h1>
+<p>A Nibling runs on a small round board from Waveshare. Here are the ones it knows, and what each one has.</p>
+</div>
+
+<div class="p-cards">
+<div class="p-card">
+<div class="mini" role="img" aria-label="The 1.75C: a round screen in an aluminium case"><div class="screen"><div class="ui"><img class="lens" src="../img/mark.svg" alt=""></div></div></div>
+<div class="words">
+<p class="mono eyebrow">Sets up today</p>
+<h2>Waveshare ESP32-S3 Touch AMOLED 1.75C</h2>
+<p>The puck in the video and the setup guide. An aluminium case with two keys on its side, and a battery if you choose one.</p>
+<p class="price">$41.99 <span>with its battery</span></p>
+<a class="btn btn-ink" data-goatcounter-click="pucks-to-waveshare-c" href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm">At Waveshare ↗</a>
+</div>
+</div>
+
+<div class="p-card">
+<div class="mini bare" role="img" aria-label="The 1.75: the same round screen on a bare board"><div class="screen"><div class="ui"><img class="lens" src="../img/mark.svg" alt=""></div></div></div>
+<div class="words">
+<p class="mono eyebrow">Coming soon</p>
+<h2>Waveshare ESP32-S3 Touch AMOLED 1.75</h2>
+<p>The same screen and sound on a bare board, with no case. It adds a TF card slot, and a clock that keeps time while it's off. Bring a 3.7 V battery, or run it from USB-C.</p>
+<p class="price">$29 <span>at PCBWay</span></p>
+<div class="row">
+<a class="btn btn-ink" data-goatcounter-click="pucks-to-pcbway" href="https://www.pcbway.com/project/gifts_detail/ESP32_S3_1_75inch_AMOLED_Round_Touch_Display_Development_Board_32_bit_LX7_Dual_0f5981be.html">At PCBWay ↗</a>
+<a class="btn btn-line" data-goatcounter-click="pucks-to-waveshare-bare" href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75.htm">At Waveshare ↗</a>
+</div>
+</div>
+</div>
+</div>
+
+<p class="p-both"><b>Both have</b> a 1.75-inch 466 × 466 AMOLED touch screen, an ESP32-S3 with 8 MB of PSRAM, two microphones, a speaker, a motion sensor, Wi-Fi and USB-C.</p>
+</div>
+</section>
+
+<section id="differences" style="padding-top: 0">
+<div class="wrap">
+<div class="head">
+<p class="mono eyebrow">Side by side</p>
+<h2>Where they differ.</h2>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col"><span class="mono" style="color: var(--dim)">&nbsp;</span></th><th scope="col">1.75C</th><th scope="col">1.75</th></tr></thead>
+<tbody>
+<tr><th scope="row">Price</th><td>$41.99 with its battery, $39.99 without, at Waveshare</td><td>$29 at PCBWay, $29.99 at Waveshare</td></tr>
+<tr><th scope="row">Case</th><td>Aluminium, with two keys</td><td>None, or a protective case from Waveshare (the 1.75-B)</td></tr>
+<tr><th scope="row">Battery</th><td>3.7 V, in the box if you choose it</td><td>A socket for your own 3.7 V battery</td></tr>
+<tr><th scope="row">Flash</th><td>32 MB</td><td>16 MB</td></tr>
+<tr><th scope="row">TF card</th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Clock</th><td>No</td><td>Yes, it keeps time while it's off</td></tr>
+<tr><th scope="row">Niblings</th><td>Sets up in Studio today</td><td>Coming soon</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section style="padding-top: 0">
+<div class="wrap">
+<div class="p-end">
+<p>More pucks to come.<br><span>Want a Nibling on another board? <a data-goatcounter-click="pucks-mail" href="mailto:hello@niblings.ai?subject=Pucks">Tell us which.</a></span></p>
+<a class="btn" data-goatcounter-click="pucks-to-setup" href="../setup/">Set one up</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<b>Niblings</b>
+<p>Runs on botIQ. The agent is PFC. <a data-goatcounter-click="to-studio" href="https://studio.niblings.ai/">Niblings Studio</a> · <a href="https://scriptohub.ai/">ScriptoHub</a></p>
+<p>Niblings is an independent project, not affiliated with Meta, Waveshare or PCBWay. Muse and Muse Charm are Meta's trademarks.</p>
+</div>
+</footer>
+<script data-goatcounter="https://niblings.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
