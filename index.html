@@ -32,7 +32,7 @@
 <a href="#apps">Apps</a>
 <a href="#compare">Compare</a>
 <a href="#platforms">For platforms</a>
-<a href="setup/">Setup</a>
+<a data-goatcounter-click="to-setup-nav" href="setup/">Setup</a>
 <a class="btn btn-ink" data-studio data-goatcounter-click="to-studio" href="https://studio.niblings.ai/">Open Studio</a>
 </nav>
 </div>
@@ -46,7 +46,7 @@
 <h1>Your agent, your data.</h1>
 <p class="lede">Talk directly to the agent in your pocket, or the charm on your bag, just as you would to your best friend. It answers out loud and stops to listen when you cut in. It writes little apps for you, runs your routines and messages you on Telegram. What it knows about you stays on your Nibling.</p>
 <div class="row">
-<a class="btn btn-ink" data-goatcounter-click="to-setup" href="setup/">Set one up</a>
+<a class="btn btn-ink" data-goatcounter-click="to-setup-hero" href="setup/">Set one up</a>
 <a class="btn btn-line" href="#does">See what it does</a>
 </div>
 </div>
@@ -268,7 +268,7 @@ ANSWERS = [
 <li><h3>Plug it in.</h3><p>Open <a data-studio data-goatcounter-click="to-studio" href="https://studio.niblings.ai/">Niblings Studio</a> in Chrome and connect the USB cable. Studio installs everything.</p></li>
 <li><h3>Make it yours.</h3><p>Choose a persona and its face, and a model for the agent. Then press the large key.</p></li>
 </ol>
-<div class="row" style="margin-top: 28px"><a class="btn btn-ink" data-goatcounter-click="to-setup" href="setup/">The setup guide, step by step</a></div>
+<div class="row" style="margin-top: 28px"><a class="btn btn-ink" data-goatcounter-click="to-setup-section" href="setup/">The setup guide, step by step</a></div>
 </div>
 </section>
 
@@ -351,6 +351,20 @@ ANSWERS = [
 <p>Niblings is an independent project, not affiliated with Meta. Muse and Muse Charm are Meta's trademarks.</p>
 </div>
 </footer>
+<script>
+// How far down people read: one count per section, the first time it is on screen. After load,
+// so GoatCounter's script is there (an async script runs before load); a blocker leaves no count.
+addEventListener("load", () => {
+  const gc = window.goatcounter;
+  if (!gc?.count || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    gc.count({ path: "saw-" + e.target.id, title: "niblings.ai: scrolled to " + e.target.id, event: true });
+  }), { rootMargin: "0px 0px -40% 0px" });
+  for (const id of ["does", "data", "apps", "setup", "compare", "platforms"]) io.observe(document.getElementById(id));
+});
+</script>
 <script data-goatcounter="https://niblings.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

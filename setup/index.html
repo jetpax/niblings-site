@@ -182,8 +182,8 @@ nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--s
 <h1>Make your own Nibling.</h1>
 <p class="lede">What to buy, how to fit the battery, how to set it up from your browser, and how to use it once it's yours. One step at a time.</p>
 <div class="row">
-<a class="btn btn-ink" href="#buy">Start here</a>
-<a class="btn btn-line" href="#use">It's set up already</a>
+<a class="btn btn-ink" data-goatcounter-click="guide-start-here" href="#buy">Start here</a>
+<a class="btn btn-line" data-goatcounter-click="guide-set-up-already" href="#use">It's set up already</a>
 </div>
 <p class="mono g-meta">No subscription · No Niblings account</p>
 </div>
@@ -211,13 +211,13 @@ nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--s
 </section>
 
 <div class="wrap g-paths">
-<a class="g-path" href="#buy">
+<a class="g-path" data-goatcounter-click="guide-path-before" data-goatcounter-title="Part 1: I don't have one yet" href="#buy">
 <p class="mono eyebrow">Part 1 · Before</p>
 <h2>I don't have one yet.</h2>
 <ul><li>Buy</li><li>Fit the battery</li><li>Set up</li></ul>
 <span class="go">Start here ↓</span>
 </a>
-<a class="g-path dark" href="#use">
+<a class="g-path dark" data-goatcounter-click="guide-path-after" data-goatcounter-title="Part 2: Mine is set up" href="#use">
 <p class="mono eyebrow">Part 2 · After</p>
 <h2>Mine is set up.</h2>
 <ul><li>First call</li><li>Pictures and apps</li><li>The keys</li><li>Make her yours</li><li>The agent</li><li>Help</li></ul>
@@ -454,7 +454,7 @@ nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--s
 </li>
 <li class="g-card">
 <div class="g-art"><div class="mini" role="img" aria-label="The puck showing a picture Nora drew: a space station over Europa, with Jupiter behind it"><div class="screen"><div class="ui"><img class="pic" src="../img/europa.jpg" alt="" width="466" height="466"></div></div></div></div>
-<div class="g-body"><h3>Ask for a picture</h3><p>Ask her to draw something. The screen says Drawing, and a few seconds later the picture fills it. <a href="https://bloodynora.ai/">Watch it happen.</a></p></div>
+<div class="g-body"><h3>Ask for a picture</h3><p>Ask her to draw something. The screen says Drawing, and a few seconds later the picture fills it. <a data-goatcounter-click="to-bloodynora" href="https://bloodynora.ai/">Watch it happen.</a></p></div>
 </li>
 <li class="g-card">
 <div class="g-art"><div class="mini" role="img" aria-label="The puck running a magic eight ball the agent wrote"><div class="screen"><div class="ui"><img class="art" src="../img/scripto-8ball.webp" alt="" width="380" height="380" style="left:calc(var(--px) * 43);top:calc(var(--px) * 28);width:calc(var(--px) * 380)"><span class="answer">Snacks<br>first</span><span class="c hint">Ask aloud, then tap the ball</span></div></div></div></div>
@@ -523,7 +523,7 @@ nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--s
 <div class="g-bar"><i></i><i></i><i></i><span class="g-url">Telegram · Nora</span></div>
 <div class="g-pane"><div class="g-list"><span>Morning. 9° and dry until four.</span></div><div class="g-list" style="align-self: flex-end"><span class="on">remind me to call the dentist at lunch</span></div><div class="g-list"><span>Will do. I'll message you at 12:30.</span></div></div>
 </div></div>
-<div class="g-body"><h3>Telegram</h3><p>Make a bot with <a href="https://t.me/BotFather">@BotFather</a>, then give its token and your chat id on the Agent page. The agent messages you there as Nora, and you can write back.</p></div>
+<div class="g-body"><h3>Telegram</h3><p>Make a bot with <a data-goatcounter-click="to-botfather" href="https://t.me/BotFather">@BotFather</a>, then give its token and your chat id on the Agent page. The agent messages you there as Nora, and you can write back.</p></div>
 </li>
 <li class="g-card">
 <div class="g-art"><div class="g-win" role="img" aria-label="Studio's About page with Add a phone or computer, showing a code">
@@ -553,11 +553,11 @@ nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--s
 <div><dt>The screen is dark.</dt><dd>Swipe up from its bottom edge. If nothing happens, press the large key: the puck may be off.</dd></div>
 <div><dt>Studio won't connect.</dt><dd>The puck talks to one Studio page at a time. Close Studio on your other devices, wait three minutes, and try again.</dd></div>
 <div><dt>Start again from scratch.</dt><dd>Run <a href="#setup">setup</a> again with the cable. It erases everything on the puck first, the agent's memory included.</dd></div>
-<div><dt>Something else.</dt><dd>Write to <a href="mailto:hello@niblings.ai?subject=Setup">hello@niblings.ai</a>, and say which step you're on.</dd></div>
+<div><dt>Something else.</dt><dd>Write to <a data-goatcounter-click="guide-mail" href="mailto:hello@niblings.ai?subject=Setup">hello@niblings.ai</a>, and say which step you're on.</dd></div>
 </dl>
 <div class="g-end">
 <p>Then press the large key. <span>She's been waiting.</span></p>
-<a class="btn" href="../">Back to niblings.ai</a>
+<a class="btn" data-goatcounter-click="guide-back-home" href="../">Back to niblings.ai</a>
 </div>
 </div>
 </div>
@@ -571,6 +571,20 @@ nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--s
 <p>Niblings is an independent project, not affiliated with Meta or Waveshare. Muse and Muse Charm are Meta's trademarks.</p>
 </div>
 </footer>
+<script>
+// How far down people read: one count per section, the first time it is on screen. After load,
+// so GoatCounter's script is there (an async script runs before load); a blocker leaves no count.
+addEventListener("load", () => {
+  const gc = window.goatcounter;
+  if (!gc?.count || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    gc.count({ path: "guide-saw-" + e.target.id, title: "Setup guide: scrolled to " + e.target.id, event: true });
+  }), { rootMargin: "0px 0px -40% 0px" });
+  for (const id of ["buy", "battery", "setup", "call", "keys", "yours", "help"]) io.observe(document.getElementById(id));
+});
+</script>
 <script data-goatcounter="https://niblings.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
